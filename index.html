@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The Last Golden Hour — a living painting</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#2b1d16;}
+  #app{position:fixed;inset:0;}
+  canvas{display:block;}
+  #plaque{
+    position:fixed;left:28px;bottom:24px;z-index:10;pointer-events:none;
+    font-family:Georgia,'Times New Roman',serif;color:#f5e3c8;
+    text-shadow:0 1px 12px rgba(43,18,4,.55);
+    opacity:.92;transition:opacity 2.5s ease;
+  }
+  #plaque h1{font-size:15px;font-weight:400;letter-spacing:.34em;margin:0 0 5px;text-transform:uppercase;}
+  #plaque p{font-size:11px;font-style:italic;letter-spacing:.08em;margin:0;opacity:.75;}
+  #hint{
+    position:fixed;right:28px;bottom:24px;z-index:10;pointer-events:none;
+    font-family:Georgia,serif;font-size:11px;letter-spacing:.14em;color:#f5e3c8;opacity:.55;
+    text-shadow:0 1px 10px rgba(43,18,4,.6);transition:opacity 2s ease;
+  }
+  body.idle #plaque{opacity:.38} body.idle #hint{opacity:.22}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="plaque"><h1>The Last Golden Hour</h1><p>oil &amp; light on the savanna — a living painting</p></div>
+<div id="hint">drag to look &nbsp;·&nbsp; scroll to draw closer</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
